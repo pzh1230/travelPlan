@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FAF7F2">
+<title>云南奇遇记 · 大理丽江 4天3晚</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   云南奇遇记 · 移动端行程手册
+   适配 iPhone 16（393 × 852pt，含安全区）
+   ============================================================ */
+:root {
+  --bg: #FAF7F2;
+  --bg-warm: #FFF8F0;
+  --card: #FFFFFF;
+  --ink: #22252D;
+  --ink2: #4B5060;
+  --muted: #8B8F9D;
+  --line: #ECE5DB;
+  --terra: #E2664A;
+  --terra-dark: #C04E35;
+  --terra-soft: #FDEDE7;
+  --teal: #2A9D8F;
+  --teal-soft: #E7F4F2;
+  --sun: #D99326;
+  --sun-soft: #FDF3E2;
+  --glacier: #4A7C9B;
+  --glacier-soft: #EAF2F7;
+  --amber-bg: #FFF8EC;
+  --amber-line: #F5E1BE;
+  --topbar-h: 56px;
+  --nav-h: 46px;
+  --radius: 16px;
+  --shadow-sm: 0 2px 10px rgba(34, 37, 45, 0.045);
+  --shadow-md: 0 8px 24px rgba(34, 37, 45, 0.07);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC",
+          "Helvetica Neue", "Noto Sans SC", sans-serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+ul { list-style: none; }
+::selection { background: var(--terra); color: #fff; }
+
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+/* ---------- 顶部进度条 ---------- */
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--terra), var(--sun));
+  z-index: 90; transition: width 0.08s linear;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(250, 247, 242, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.topbar.scrolled { border-bottom-color: var(--line); box-shadow: 0 1px 0 rgba(34,37,45,.02); }
+.topbar-inner {
+  height: var(--topbar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--terra), #F09A63);
+  color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-text strong { font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
+.brand-text span { font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
+.topbtn {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--line);
+  color: var(--ink2); font-size: 14px;
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.topbtn:active { transform: scale(0.92); }
+
+/* ---------- 日期导航 ---------- */
+.daynav {
+  position: sticky; top: calc(env(safe-area-inset-top) + var(--topbar-h));
+  z-index: 55;
+  background: rgba(250, 247, 242, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.daynav::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 28px;
+  background: linear-gradient(to right, rgba(250, 247, 242, 0), rgba(250, 247, 242, 0.96));
+  pointer-events: none;
+}
+.daynav-inner {
+  display: flex; gap: 7px; overflow-x: auto;
+  padding: 9px 18px calc(9px + 0px);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.daynav-inner::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  padding: 7px 13px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 600; color: var(--ink2);
+  letter-spacing: 0.01em; white-space: nowrap;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- 首屏 ---------- */
+.hero {
+  position: relative;
+  padding: 26px 0 22px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, #FDE7DA 0%, rgba(253, 231, 218, 0) 58%),
+    radial-gradient(100% 70% at 0% 8%, #E9F4F1 0%, rgba(233, 244, 241, 0) 55%),
+    linear-gradient(180deg, var(--bg-warm) 0%, var(--bg) 100%);
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; right: -46px; top: 84px;
+  width: 150px; height: 150px; border-radius: 50%;
+  border: 1px solid rgba(226, 102, 74, 0.16);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(226, 102, 74, 0.18);
+  font-size: 11.5px; font-weight: 600; color: var(--terra-dark);
+  letter-spacing: 0.02em;
+}
+.eyebrow i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--teal); animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+
+.hero h1 {
+  margin: 14px 0 12px;
+  font-size: 34px; line-height: 1.16;
+  font-weight: 800; letter-spacing: -0.02em;
+}
+.hero h1 .sep { color: var(--terra); font-weight: 500; padding: 0 2px; }
+.hero h1 em {
+  display: block;
+  font-style: normal;
+  font-size: 15px; font-weight: 600;
+  color: var(--muted); letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+.hero-desc { font-size: 13.5px; color: var(--ink2); line-height: 1.72; max-width: 330px; }
+
+/* 路线条 */
+.route {
+  margin-top: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 6px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.route-item {
+  position: relative;
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 0;
+}
+.route-item + .route-item { border-top: 1px dashed var(--line); }
+.route-mode {
+  flex: 0 0 auto;
+  width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--terra-soft); color: var(--terra-dark);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+}
+.route-item:nth-child(2) .route-mode { background: var(--sun-soft); color: #A9700F; }
+.route-item:nth-child(3) .route-mode { background: var(--glacier-soft); color: var(--glacier); }
+.route-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.route-body strong { font-size: 13.5px; font-weight: 700; }
+.route-body span { font-size: 11.5px; color: var(--muted); letter-spacing: 0.01em; }
+.route-tag {
+  margin-left: auto; flex: 0 0 auto;
+  font-size: 11px; font-weight: 600; color: var(--ink2);
+  padding: 3px 9px; border-radius: 999px;
+  background: #F7F3EC;
+}
+.route-tag.accent { background: var(--teal-soft); color: #1F7A70; }
+
+/* 数据条 */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-top: 12px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.stat b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.stat b small { font-size: 10px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.stat span { font-size: 10.5px; color: var(--muted); letter-spacing: 0.02em; }
+
+/* ---------- 通用区块 ---------- */
+section { scroll-margin-top: calc(env(safe-area-inset-top) + var(--topbar-h) + var(--nav-h) + 10px); }
+.block { padding: 26px 0 4px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.sec-kicker {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+}
+.sec-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.sec-note { font-size: 11.5px; color: var(--muted); flex: 0 0 auto; padding-bottom: 3px; }
+
+/* ---------- 行程总览 ---------- */
+.overview {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.ov-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #F5F0E9;
+  transition: background 0.18s var(--ease);
+}
+.ov-row:last-child { border-bottom: none; }
+.ov-row:active { background: #FBF8F3; }
+.ov-day {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em;
+  background: var(--c, var(--terra-soft)); color: var(--cd, var(--terra-dark));
+}
+.ov-body { min-width: 0; flex: 1; }
+.ov-body strong { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+.ov-body span { font-size: 11.5px; color: var(--muted); }
+.ov-arrow { color: #C9C3B8; font-size: 16px; flex: 0 0 auto; }
+
+/* ---------- 单日行程 ---------- */
+.day { padding-top: 28px; }
+.day-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+.day-num {
+  flex: 0 0 auto;
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px;
+  background: var(--accent); color: #fff;
+  font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(34, 37, 45, 0.12);
+}
+.day-num small { font-size: 8px; font-weight: 600; opacity: 0.72; letter-spacing: 0.12em; }
+.day-title { min-width: 0; padding-top: 1px; }
+.day-title h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+.day-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.day-meta span {
+  font-size: 10.5px; font-weight: 600; color: var(--accent-deep);
+  background: var(--accent-soft); border-radius: 999px; padding: 2px 8px;
+}
+
+/* 时间轴 */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 6px; top: 8px; bottom: 18px;
+  width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(0, 0, 0, 0));
+  opacity: 0.28;
+}
+.stop { position: relative; margin-bottom: 12px; }
+.stop:last-child { margin-bottom: 0; }
+.stop::before {
+  content: ''; position: absolute; left: -23px; top: 21px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.stop-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 14px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.stop-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+.stop-time {
+  flex: 0 0 auto;
+  font-size: 12px; font-weight: 800; color: var(--accent-deep);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+}
+.stop-card h3 { font-size: 14.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.005em; }
+.stop-card p { font-size: 13px; color: var(--ink2); line-height: 1.75; margin-top: 4px; }
+.stop-card p + p { margin-top: 6px; }
+.stop-card b { font-weight: 700; color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.facts li {
+  font-size: 11px; font-weight: 600; line-height: 1.5;
+  padding: 3px 8px; border-radius: 7px;
+  background: var(--accent-soft); color: var(--accent-deep);
+}
+.facts li.warm { background: var(--amber-bg); color: #A9700F; }
+
+/* 提示块 */
+.callout {
+  margin-top: 4px;
+  border-radius: 15px;
+  padding: 12px 14px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-line);
+}
+.callout .ct {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+  color: #A9700F; margin-bottom: 4px;
+}
+.callout p { font-size: 12.5px; line-height: 1.72; color: #6B5636; }
+.callout.accent { background: var(--accent-soft); border-color: transparent; }
+.callout.accent .ct { color: var(--accent-deep); }
+.callout.accent p { color: var(--ink2); }
+.callout.dark { background: #2B2F3A; border-color: transparent; }
+.callout.dark .ct { color: #F6C89A; }
+.callout.dark p { color: rgba(255, 255, 255, 0.78); }
+
+/* ---------- 抢票 ---------- */
+.ticket-card {
+  background: linear-gradient(165deg, #2B2F3A 0%, #383E4C 100%);
+  border-radius: 20px;
+  padding: 18px 16px;
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(43, 47, 58, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.ticket-card::after {
+  content: '';
+  position: absolute; right: -50px; bottom: -60px;
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ticket-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+  color: #F6C89A; padding: 3px 9px; border-radius: 999px;
+  background: rgba(246, 200, 154, 0.12);
+}
+.ticket-card h3 { font-size: 19px; font-weight: 800; margin: 9px 0 4px; letter-spacing: -0.01em; }
+.ticket-card > p { font-size: 12.5px; color: rgba(255, 255, 255, 0.68); line-height: 1.7; }
+.ticket-list { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 1; }
+.ticket-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 12.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86);
+}
+.ticket-list li i {
+  flex: 0 0 auto; margin-top: 6px;
+  width: 5px; height: 5px; border-radius: 50%; background: #F6C89A;
+}
+.ticket-list b { color: #fff; font-weight: 700; }
+.ticket-list .hl { color: #F6C89A; font-weight: 700; }
+.price-row {
+  display: flex; align-items: stretch; gap: 8px; margin-top: 15px;
+  position: relative; z-index: 1;
+}
+.price {
+  flex: 1; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px; padding: 9px 10px;
+}
+.price span { display: block; font-size: 10.5px; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.02em; }
+.price b { font-size: 15px; font-weight: 800; color: #fff; }
+.price.total { background: rgba(246, 200, 154, 0.14); border-color: rgba(246, 200, 154, 0.28); }
+.price.total b { color: #F6C89A; }
+
+/* ---------- 备忘 ---------- */
+.acc {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; margin-bottom: 9px;
+  overflow: hidden;
+}
+.acc summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 11px;
+  padding: 14px 15px;
+  font-size: 13.5px; font-weight: 700;
+}
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .ico {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center;
+  background: var(--accent-soft, var(--terra-soft));
+  color: var(--accent-deep, var(--terra-dark));
+  font-size: 13px; font-weight: 800;
+}
+.acc summary .chev {
+  margin-left: auto; color: #C4BEB2; font-size: 12px;
+  transition: transform 0.25s var(--ease);
+}
+.acc[open] summary .chev { transform: rotate(90deg); }
+.acc-body { padding: 0 15px 15px 52px; }
+.acc-body p { font-size: 12.5px; color: var(--ink2); line-height: 1.78; }
+.acc-body p + p { margin-top: 7px; }
+.acc-body b { color: var(--ink); font-weight: 700; }
+.acc-body .danger { color: var(--terra-dark); font-weight: 700; }
+
+/* ---------- 清单 ---------- */
+.check-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 6px 15px;
+  box-shadow: var(--shadow-sm);
+}
+.check-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0 9px; border-bottom: 1px solid #F5F0E9;
+}
+.check-head span { font-size: 11.5px; color: var(--muted); }
+.check-head b { font-size: 11.5px; font-weight: 700; color: var(--teal); }
+.check-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 0; border-bottom: 1px solid #F7F2EB;
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  flex: 0 0 auto;
+  width: 21px; height: 21px; border-radius: 7px;
+  border: 1.5px solid #DCD5C9; background: #fff;
+  display: grid; place-items: center;
+  color: transparent; font-size: 12px; font-weight: 800;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.check-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+.check-text small { display: block; font-size: 11px; color: var(--muted); }
+.check-item.done .check-box { background: var(--teal); border-color: var(--teal); color: #fff; }
+.check-item.done .check-text { color: var(--muted); text-decoration: line-through; }
+.check-item.done .check-text small { text-decoration: none; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  text-align: center;
+  padding: 30px 18px 8px;
+}
+.footer-line {
+  width: 34px; height: 2px; border-radius: 2px;
+  background: var(--line); margin: 0 auto 14px;
+}
+.footer p { font-size: 11.5px; color: var(--muted); line-height: 1.8; letter-spacing: 0.01em; }
+
+/* ---------- 入场动画 ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .eyebrow i { animation: none; }
+}
+
+/* 大屏预览时保持手机版式 */
+@media (min-width: 560px) {
+  body { background: #F2EDE5; }
+  .topbar, .daynav { max-width: 520px; margin: 0 auto; }
+  .page {
+    max-width: 520px; margin: 0 auto;
+    background: var(--bg);
+    box-shadow: 0 0 60px rgba(34, 37, 45, 0.08);
+    min-height: 100vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="page">
+
+  <!-- 顶栏 -->
+  <div class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">滇</span>
+        <div class="brand-text">
+          <strong>云南奇遇记</strong>
+          <span>大理 · 丽江 4天3晚</span>
+        </div>
+      </div>
+      <button class="topbtn" id="toTop" aria-label="回到顶部">↑</button>
+    </div>
+  </div>
+
+  <!-- 日期导航 -->
+  <nav class="daynav" id="daynav">
+    <div class="daynav-inner wrap">
+      <button class="chip active" data-target="overview">总览</button>
+      <button class="chip" data-target="d1">12.12</button>
+      <button class="chip" data-target="d2">12.13</button>
+      <button class="chip" data-target="d3">12.14</button>
+      <button class="chip" data-target="d4">12.15</button>
+      <button class="chip" data-target="ticket">抢票</button>
+      <button class="chip" data-target="notes">备忘</button>
+      <button class="chip" data-target="list">清单</button>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>12.12 – 12.15 · 4天3晚</span>
+      <h1>大理<span class="sep">·</span>丽江<em>苍山洱海，到玉龙雪山</em></h1>
+      <p class="hero-desc">广州早班机飞大理，洱海住两晚，第三天高铁转丽江白沙，最后一天登顶 4680 米，夜里飞回广州。</p>
+
+      <div class="route">
+        <div class="route-item">
+          <span class="route-mode">飞机</span>
+          <div class="route-body">
+            <strong>广州 → 大理</strong>
+            <span>12.12 06:40 起飞 · 09:55 落地</span>
+          </div>
+          <span class="route-tag">2 晚</span>
+        </div>
+        <div class="route-item">
+          <span class="route-mode">动车</span>
+          <div class="route-body">
+            <strong>大理 → 丽江</strong>
+            <span>12.14 09:13 发车 · 11:29 到站</span>
+          </div>
+          <span class="route-tag">1 晚</span>
+        </div>
+        <div class="route-item">
+          <span class="route-mode">返程</span>
+          <div class="route-body">
+            <strong>丽江 → 广州</strong>
+            <span>12.15 21:50 起飞 · 20:50 前到机场</span>
+          </div>
+          <span class="route-tag accent">雪山日</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>2<small>晚</small></b><span>大理古城</span></div>
+        <div class="stat"><b>1<small>晚</small></b><span>丽江白沙</span></div>
+        <div class="stat"><b>4680<small>m</small></b><span>冰川公园</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 总览 -->
+  <section class="block wrap" id="overview">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Overview</div>
+        <h2>四天怎么走</h2>
+      </div>
+      <span class="sec-note">点一行看详情</span>
+    </div>
+
+    <div class="overview reveal">
+      <a class="ov-row" href="#d1" style="--c:var(--terra-soft);--cd:var(--terra-dark)">
+        <span class="ov-day">D1</span>
+        <div class="ov-body">
+          <strong>抵达大理 · 古城 + 洱海西线</strong>
+          <span>12.12 周五 · 红水杉与海鸥同框</span>
+        </div>
+        <span class="ov-arrow">›</span>
+      </a>
+      <a class="ov-row" href="#d2" style="--c:var(--teal-soft);--cd:#1F7A70">
+        <span class="ov-day">D2</span>
+        <div class="ov-body">
+          <strong>洱海东线环湖一日</strong>
+          <span>12.13 周六 · 双廊橘子海日落</span>
+        </div>
+        <span class="ov-arrow">›</span>
+      </a>
+      <a class="ov-row" href="#d3" style="--c:var(--sun-soft);--cd:#A9700F">
+        <span class="ov-day">D3</span>
+        <div class="ov-body">
+          <strong>高铁转丽江 · 白沙看雪山</strong>
+          <span>12.14 周日 · 免费寄存行李是重点</span>
+        </div>
+        <span class="ov-arrow">›</span>
+      </a>
+      <a class="ov-row" href="#d4" style="--c:var(--glacier-soft);--cd:#3A6A86">
+        <span class="ov-day">D4</span>
+        <div class="ov-body">
+          <strong>玉龙雪山 · 夜间返程</strong>
+          <span>12.15 周一 · 日照金山 → 4680m</span>
+        </div>
+        <span class="ov-arrow">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Day 1 -->
+  <section class="day wrap" id="d1" style="--accent:var(--terra);--accent-soft:var(--terra-soft);--accent-deep:var(--terra-dark)">
+    <div class="day-head reveal">
+      <div class="day-num">D1<small>DAY</small></div>
+      <div class="day-title">
+        <h2>抵达大理，先逛古城再去洱海</h2>
+        <div class="day-meta">
+          <span>12.12 周五</span>
+          <span>古城 2000m</span>
+          <span>西线限时红杉</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">09:55</span>
+            <h3>落地大理，打车去古城东门</h3>
+          </div>
+          <p>机场打车直达民宿 <b>印迹·姹寂美学酒店</b>（古城东门），约 11:00 到店。定位搜不到就选“风花雪月大酒店”，步行三百米即到。</p>
+          <ul class="facts">
+            <li>打车约 ¥55</li>
+            <li>车程约 40 分钟</li>
+            <li>先放行李再出门</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">11:30</span>
+            <h3>古城午餐：往巷子里钻</h3>
+          </div>
+          <p>从东门进城，避开主街网红店，去<b>玉洱路</b>或<b>人民路</b>的巷子里找本地小店。推荐白族酸辣鱼、凉鸡米线，人均不高。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">13:00</span>
+            <h3>复兴路向北，打卡五华楼</h3>
+          </div>
+          <p>吃完顺着复兴路往北走，路过五华楼可以上去看一眼。海拔 2000 米，节奏放慢，别急着赶路。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">14:00</span>
+            <h3>洱海西线生态廊道</h3>
+          </div>
+          <p>从古城打车到<b>龙龛码头</b>约 15 分钟。廊道禁止外部机动车和电动车进入，进去后租自行车或坐官方观光车（秋冬运营至 19:00）。</p>
+          <p>路线：龙龛码头 → 才村 → 磻溪村（S 弯）→ 廊桥。</p>
+          <ul class="facts">
+            <li>龙龛码头</li>
+            <li>才村</li>
+            <li>磻溪村 S 弯</li>
+            <li>廊桥</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="callout reveal">
+        <div class="ct">限时画面 · 12 月独有</div>
+        <p>下午光线斜射，逆光拍红水杉与海鸥同框最有电影感。这是 12 月才有的组合，别在古城里耗到太阳下山。</p>
+      </div>
+
+      <article class="stop reveal" style="margin-top:12px">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">18:30</span>
+            <h3>回古城，赶黄昏与灯火</h3>
+          </div>
+          <p>18:00–19:30 是人民路最热闹的时候，手作摊主出摊、街头歌手弹唱。20:00 天黑后可登<b>南城门城墙</b>俯瞰满城灯火，或钻进小巷清吧坐一会儿。</p>
+          <ul class="facts"><li>21:00 回酒店休息</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Day 2 -->
+  <section class="day wrap" id="d2" style="--accent:var(--teal);--accent-soft:var(--teal-soft);--accent-deep:#1F7A70">
+    <div class="day-head reveal">
+      <div class="day-num">D2<small>DAY</small></div>
+      <div class="day-title">
+        <h2>洱海东线，一路向北追日落</h2>
+        <div class="day-meta">
+          <span>12.13 周六</span>
+          <span>环海公路</span>
+          <span>日落 18:15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">全天</span>
+            <h3>包车走东线，由南向北</h3>
+          </div>
+          <p>东线是环海公路，机动车可通行。3 人同行建议<b>包车半天或一天</b>，也可以打车；骑电动车要跑 30–40 公里，冬天风大不太推荐。</p>
+          <ul class="facts">
+            <li>包车 ¥150–200</li>
+            <li>总里程 30–40km</li>
+            <li>理想邦 → 双廊</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">13:00</span>
+            <h3>理想邦：白色建筑配蓝天</h3>
+          </div>
+          <p>被称为“圣托里尼”的悬崖建筑群，下午光线打在白墙上最好看，随便一站都能出片，还能俯瞰洱海。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">14:30</span>
+            <h3>文笔村：网红沿海公路</h3>
+          </div>
+          <p>沿着半山腰的沿海公路走，找一家景观咖啡馆喝下午茶，等光线变软再继续往北。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">15:30</span>
+            <h3>小普陀：喂西伯利亚红嘴鸥</h3>
+          </div>
+          <p>12 月这里聚集大量红嘴鸥，路边买包小饼干就能喂。海鸥贴着手边飞，是东线最热闹的一站。</p>
+          <ul class="facts"><li>小饼干喂海鸥</li><li>风大注意帽子</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">16:30</span>
+            <h3>鹿卧山：废弃窗框与悬崖</h3>
+          </div>
+          <p>从公路下坡走到海边，废弃窗框、悬崖和苍洱全景都在这一段。下坡碎石多，穿防滑的鞋。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">18:15</span>
+            <h3>双廊古镇：橘子海日落</h3>
+          </div>
+          <p>12 月日落约 18:15，提前二十分钟在海边占个位置。太阳落进苍山背后，整片洱海会变成橘色。</p>
+          <ul class="facts"><li class="warm">日落约 18:15</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">19:30</span>
+            <h3>返回古城，吃火锅</h3>
+          </div>
+          <p>打车回古城东门的酒店，晚餐二选一：<b>腊排骨火锅</b>或<b>野生菌火锅</b>，冬天吃完身上立刻暖起来。</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Day 3 -->
+  <section class="day wrap" id="d3" style="--accent:var(--sun);--accent-soft:var(--sun-soft);--accent-deep:#A9700F">
+    <div class="day-head reveal">
+      <div class="day-num">D3<small>DAY</small></div>
+      <div class="day-title">
+        <h2>高铁转场丽江，住进白沙</h2>
+        <div class="day-meta">
+          <span>12.14 周日</span>
+          <span>动车 2 小时</span>
+          <span>雪山观景位</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">09:13</span>
+            <h3>大理站 → 丽江站</h3>
+          </div>
+          <p>推荐车次 <b>C373（09:13 大理 – 11:29 丽江）</b>，二等座约 ¥80/人。提前半小时到站，别卡点。</p>
+          <ul class="facts"><li>C373</li><li>约 2 小时</li><li>¥80/人</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">11:30</span>
+            <h3>出站先寄存行李（关键）</h3>
+          </div>
+          <p>出丽江站<b>右拐步行约 3 分钟</b>，到“丽江旅游观光巴士”直通车候车室，这里可以<b>免费寄存行李</b>。千万别拖着箱子进古城的石板路。</p>
+          <ul class="facts"><li class="warm">免费寄存</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">12:00</span>
+            <h3>轻装进古城吃午饭</h3>
+          </div>
+          <p>在候车室买直通车票 <b>¥5/人</b>，一站直达古城南门或北门；打车约 ¥20–30、20 分钟。午餐在古城边缘或忠义市场附近解决：腊排骨火锅、纳西小吃。</p>
+          <p>饭后轻装逛<b>大水车、四方街、大石桥</b>，只带手机和随身包。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">14:30</span>
+            <h3>取行李，去白沙古镇</h3>
+          </div>
+          <p>回候车室取行李，打车去白沙约 ¥40–50、车程 20–30 分钟；也可以坐白沙古镇旅游专线，¥5/人。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">15:30</span>
+            <h3>入住白沙，等雪山光线</h3>
+          </div>
+          <p>下午 4 点后阳光斜打在雪山上，山体轮廓最清晰。找家二楼能直面雪山的咖啡馆坐着发呆，比如<b>见山小院</b>、<b>7C 咖啡</b>；也可以去逛白沙壁画和扎染坊。</p>
+          <ul class="facts"><li>见山小院</li><li>7C 咖啡</li><li>白沙壁画</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">18:00</span>
+            <h3>古镇晚餐</h3>
+          </div>
+          <p>纳西杂锅菜、铜锅洋芋饭，价格比大研古城实在。吃完早点回酒店。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">20:00</span>
+            <h3>雪山前夜“保命”指南</h3>
+          </div>
+          <p>白沙晚上 8 点后商铺基本打烊，很安静，正好早睡。<b>今晚绝对不要洗头洗澡</b>，避免受凉感冒引发高反。</p>
+          <p>提前在古镇买好<b>氧气瓶</b>（¥15–20/瓶，比景区便宜一半）和巧克力。</p>
+          <ul class="facts">
+            <li class="warm">不洗头洗澡</li>
+            <li>氧气瓶 ¥15–20</li>
+            <li>巧克力</li>
+            <li>早睡</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Day 4 -->
+  <section class="day wrap" id="d4" style="--accent:var(--glacier);--accent-soft:var(--glacier-soft);--accent-deep:#3A6A86">
+    <div class="day-head reveal">
+      <div class="day-num">D4<small>DAY</small></div>
+      <div class="day-title">
+        <h2>玉龙雪山，然后飞回广州</h2>
+        <div class="day-meta">
+          <span>12.15 周一</span>
+          <span>登顶 4680m</span>
+          <span>航班 21:50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">06:30</span>
+            <h3>从白沙出发去雪山</h3>
+          </div>
+          <p>白沙比古城离雪山更近，打车或包车到游客中心只要半小时，约 ¥40–50。别贪睡，日出前的这一段最值得。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">07:40</span>
+            <h3>甘海子看日照金山</h3>
+          </div>
+          <p>12 月日出约 7:40，在甘海子观景台等第一缕阳光打上雪峰。早上温度很低，羽绒服和帽子都穿上。</p>
+          <ul class="facts"><li class="warm">日出约 07:40</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">08:30</span>
+            <h3>大索道上冰川公园，登 4680</h3>
+          </div>
+          <p>乘环保车到索道下站，大索道直上 4506 米，再沿木栈道爬到 <b>4680 米</b>观景台。</p>
+          <p>节奏要领：<b>十步一停，小口吸氧，不要跑跳</b>。头晕就原地休息，别硬冲。</p>
+          <ul class="facts"><li>4506m 索道上站</li><li>4680m 观景台</li><li>慢走多停</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">12:00</span>
+            <h3>午餐，补充热量</h3>
+          </div>
+          <p>景区餐厅吃简餐，或者吃自带的高热量零食。山上选择少、价格高，提前有心理准备。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">13:00</span>
+            <h3>蓝月谷，四个湖慢慢走</h3>
+          </div>
+          <p>索道下山后坐环保车直达蓝月谷，沿步行栈道依次走：水月阁 → 听涛湖 → 镜潭湖 → 玉液湖（最出片）。</p>
+          <p><b>不需要买 50 元的电瓶车</b>，全程栈道走完并不累。</p>
+          <ul class="facts"><li>水月阁</li><li>听涛湖</li><li>镜潭湖</li><li>玉液湖</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">16:00</span>
+            <h3>下山取行李</h3>
+          </div>
+          <p>坐环保车回游客中心，打车回白沙取行李；如果包了车，也可以让师傅带着行李直接在景区门口等。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">17:30</span>
+            <h3>回丽江市区吃晚饭</h3>
+          </div>
+          <p>到大研古城南门或忠义市场附近，推荐<b>黑山羊火锅</b>，驱寒暖胃，吃完正好去机场。</p>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">19:30</span>
+            <h3>去三义机场</h3>
+          </div>
+          <p>打车约 ¥80–100、40 分钟；更省的方式是在古城南门或蓝天宾馆坐<b>机场大巴</b>，¥20/人、40–50 分钟。</p>
+          <ul class="facts"><li class="warm">20:50 前必须到机场</li></ul>
+        </div>
+      </article>
+
+      <article class="stop reveal">
+        <div class="stop-card">
+          <div class="stop-top">
+            <span class="stop-time">21:50</span>
+            <h3>起飞回广州</h3>
+          </div>
+          <p>参考航班 MU5741（21:50 左右）。四天三晚，雪山、洱海、古城都收进了相册。</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 抢票 -->
+  <section class="block wrap" id="ticket">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Must Do</div>
+        <h2>大索道抢票，是全程生死线</h2>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal">
+      <span class="ticket-tag">提前 7 天 · 20:00 放票</span>
+      <h3>12 月 8 日 20:00，抢 12 月 15 日的票</h3>
+      <p>唯一官方渠道是微信小程序「丽江旅游集团」，没有其他平台，也没有内部票。</p>
+
+      <ul class="ticket-list">
+        <li><i></i><span>抢票入口：微信小程序 <b>「丽江旅游集团」</b></span></li>
+        <li><i></i><span>放票规则：<b>提前 7 天 20:00</b> 开放，<span class="hl">12.8 20:00</span> 抢 12.15 的票</span></li>
+        <li><i></i><span>提前 2–3 天在小程序里完成 <b>3 人动态人脸实人认证</b> + 身份证录入，别等到 19:59</span></li>
+        <li><i></i><span>19:58 开始刷新，<b>20:00 立刻验证并付款</b>，慢一步就没了</span></li>
+        <li><i></i><span>同一证件 <b>90 天内限购 1 次</b>，未支付、退票也都占次数，别随手占票</span></li>
+        <li><i></i><span>抢不到就转 <b>云杉坪索道</b>：21:00 放票，¥60/人，同样看雪山且不易高反</span></li>
+      </ul>
+
+      <div class="price-row">
+        <div class="price"><span>进山费</span><b>¥100</b></div>
+        <div class="price"><span>大索道</span><b>¥140</b></div>
+        <div class="price total"><span>合计 / 人</span><b>¥240</b></div>
+      </div>
+      <p style="margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.5);position:relative;z-index:1">大索道 ¥140 已含 20 元环保车；蓝月谷免费，不需单独购票。</p>
+    </div>
+  </section>
+
+  <!-- 备忘 -->
+  <section class="block wrap" id="notes">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Check Before Go</div>
+        <h2>穿衣、防晒与避坑</h2>
+      </div>
+      <span class="sec-note">点开看</span>
+    </div>
+
+    <details class="acc reveal" style="--accent-soft:var(--glacier-soft);--accent-deep:#3A6A86" open>
+      <summary>
+        <span class="ico">衣</span>
+        洋葱穿衣法，早晚温差 10℃+
+        <span class="chev">›</span>
+      </summary>
+      <div class="acc-body">
+        <p>12 月大理丽江早晚温差超过 10℃。<b>防风冲锋衣或羽绒服 + 毛衣/卫衣 + 长袖</b>，白天出太阳可以脱到单衣，太阳一落或上雪山立刻加厚。</p>
+        <p>雪山那天按最冷准备：羽绒服、手套、厚袜子。山上风大，体感比市区低很多。</p>
+      </div>
+    </details>
+
+    <details class="acc reveal" style="--accent-soft:var(--sun-soft);--accent-deep:#A9700F">
+      <summary>
+        <span class="ico">晒</span>
+        高原紫外线 + 雪地反射
+        <span class="chev">›</span>
+      </summary>
+      <div class="acc-body">
+        <p><b>墨镜、防晒霜、带防风绳的帽子</b>是标配。雪地反射极强，不戴墨镜容易雪盲，帽子最好有绳，东线海边的风会直接把帽子吹走。</p>
+      </div>
+    </details>
+
+    <details class="acc reveal" style="--accent-soft:var(--terra-soft);--accent-deep:var(--terra-dark)">
+      <summary>
+        <span class="ico">坑</span>
+        交通与消费避坑
+        <span class="chev">›</span>
+      </summary>
+      <div class="acc-body">
+        <p><b>大理古城：</b>南门主动搭讪的“低价苍山一日游”“免费讲解”，基本都是购物陷阱，不要接话。</p>
+        <p><b>丽江古城：</b>不要拖着行李箱往四方街、五一街深处走，石板路会非常耗体力；也不要骑共享单车或电动车去白沙、雪山，路况复杂不安全。</p>
+        <p class="danger">廊道内只能骑景区自己的车，外部电动车进不去。</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 清单 -->
+  <section class="block wrap" id="list">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Packing List</div>
+        <h2>出发前打勾</h2>
+      </div>
+      <span class="sec-note">自动保存</span>
+    </div>
+
+    <div class="check-card reveal">
+      <div class="check-head">
+        <span>勾选后下次打开仍在</span>
+        <b id="checkCount">0 / 8</b>
+      </div>
+      <div id="checkList">
+        <div class="check-item" data-key="c1">
+          <span class="check-box">✓</span>
+          <span class="check-text">玉龙雪山大索道票<small>12.8 20:00 抢，¥240/人</small></span>
+        </div>
+        <div class="check-item" data-key="c2">
+          <span class="check-box">✓</span>
+          <span class="check-text">大理 → 丽江动车票<small>C373 · 09:13 发车</small></span>
+        </div>
+        <div class="check-item" data-key="c3">
+          <span class="check-box">✓</span>
+          <span class="check-text">身份证 + 人脸实人认证<small>小程序里提前 2–3 天完成</small></span>
+        </div>
+        <div class="check-item" data-key="c4">
+          <span class="check-box">✓</span>
+          <span class="check-text">氧气瓶 × 人数<small>白沙买，¥15–20/瓶</small></span>
+        </div>
+        <div class="check-item" data-key="c5">
+          <span class="check-box">✓</span>
+          <span class="check-text">巧克力 / 高热量零食<small>登山和等日出时用</small></span>
+        </div>
+        <div class="check-item" data-key="c6">
+          <span class="check-box">✓</span>
+          <span class="check-text">冲锋衣或羽绒服<small>雪山日必须</small></span>
+        </div>
+        <div class="check-item" data-key="c7">
+          <span class="check-box">✓</span>
+          <span class="check-text">墨镜 / 防晒霜 / 带绳帽子<small>雪地反射很强</small></span>
+        </div>
+        <div class="check-item" data-key="c8">
+          <span class="check-box">✓</span>
+          <span class="check-text">充电宝 + 数据线<small>低温掉电快</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p>云南奇遇记 · 大理 · 丽江<br>12.12 – 12.15 ｜ 四天三晚</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var topbar = document.getElementById('topbar');
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var navInner = document.querySelector('.daynav-inner');
+
+  /* 顶部进度 + 顶栏投影 */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.scrollY || doc.scrollTop;
+      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      topbar.classList.toggle('scrolled', y > 4);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 日期导航跳转 */
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var target = document.getElementById(chip.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* 滚动高亮 */
+  var sections = chips
+    .map(function (c) { return document.getElementById(c.dataset.target); })
+    .filter(Boolean);
+
+  function setActive(id) {
+    chips.forEach(function (c) {
+      var on = c.dataset.target === id;
+      c.classList.toggle('active', on);
+      if (on && navInner) {
+        var left = c.offsetLeft - 18;
+        navInner.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-48% 0px -46% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { spy.observe(s); });
+
+    /* 入场动画 */
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { revealer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 出发清单：本地保存 */
+  var listEl = document.getElementById('checkList');
+  var countEl = document.getElementById('checkCount');
+  var KEY = 'yn-4d3n-checklist';
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+  var items = Array.prototype.slice.call(listEl.querySelectorAll('.check-item'));
+
+  function updateCount() {
+    var done = items.filter(function (it) { return it.classList.contains('done'); }).length;
+    countEl.textContent = done + ' / ' + items.length;
+  }
+
+  function persist() {
+    var state = {};
+    items.forEach(function (it) { state[it.dataset.key] = it.classList.contains('done'); });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  items.forEach(function (it) {
+    if (saved[it.dataset.key]) it.classList.add('done');
+    it.addEventListener('click', function () {
+      it.classList.toggle('done');
+      updateCount();
+      persist();
+    });
+  });
+  updateCount();
+})();
+</script>
+</body>
+</html>
